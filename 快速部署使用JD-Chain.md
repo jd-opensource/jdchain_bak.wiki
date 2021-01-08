@@ -13,9 +13,9 @@ build/build.sh --update --skipTests
 即可完成所有子项目代码，完成编译打包
 
 
-2. 运行[Samples](https://github.com/blockchain-jd-com/jdchain/tree/master/samples)模块下代码
+2. 运行[Samples](https://github.com/blockchain-jd-com/jdchain/tree/develop/samples)模块下代码
 
-参照[Samples介绍](https://github.com/blockchain-jd-com/jdchain/tree/master/samples)
+参照[Samples介绍](https://github.com/blockchain-jd-com/jdchain/tree/develop/samples)
 运行`sdk-samples`里的`TestNet`类`main`方法即可启动基于内存的四节点+单网关区块链网络环境，浏览器地址为`http://localhost:11000`。
 
 `sdk-samples`中测试用例默认基于`TestNet`启动的网络环境配置，都可直接运行。覆盖绝大多数交易类型提交，交易查询。
@@ -315,4 +315,4 @@ done
 ```
 保存上诉脚本，设置可运行权限，直接运行便可自动初始化默认四节点+单网关的环境，同时生成一键启动（`start.sh`）和关闭（`shutdown.sh`）的脚本。
 
-运行`start.sh`便可启动测试网络，参照[JD Chain Samples](https://github.com/blockchain-jd-com/jdchain/tree/master/samples)介绍，配置好网络环境参数，即可快速上手`JD Chain SDK`使用。
+运行`start.sh`便可启动测试网络，参照[JD Chain Samples](https://github.com/blockchain-jd-com/jdchain/tree/develop/samples)介绍，配置好网络环境参数，即可快速上手`JD Chain SDK`使用。
