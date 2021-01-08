@@ -1,1 +1,0 @@
-请查阅[JD Chain官网](http://ledger.jd.com/downloadapps.html)
