@@ -6,11 +6,11 @@
 
 1. 克隆[ JD Chain主项目](https://github.com/blockchain-jd-com/jdchain)源码，并切换到对应版本分支
 
-请查阅**主项目首页介绍**，里面有子项目代码拉取，项目编译打包的介绍。代码跟路径下执行：
+请查阅**主项目首页介绍**，里面有子项目代码拉取，项目编译打包的介绍。代码根路径下执行：
 ```bash
 build/build.sh --update --skipTests
 ```
-即可完成所有子项目代码，完成编译打包
+即可完成所有子项目代码拉取，完成编译打包
 
 
 2. 运行[Samples](https://github.com/blockchain-jd-com/jdchain/tree/develop/samples)模块下代码
