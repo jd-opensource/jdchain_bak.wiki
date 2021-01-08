@@ -1,4 +1,6 @@
-`JD Chain`官网提供了[安装部署](http://ledger.jd.com/setup.html)详细介绍，较为繁琐，为方便开发者快速上手体验`JD Chain`，这里介绍两种快速部署使用的方案：
+`JD Chain`官网提供了[安装部署](http://ledger.jd.com/setup.html)详细介绍，较为繁琐。
+
+为方便开发者快速上手体验`JD Chain`，这里介绍两种快速部署使用的方案：
 
 ### 基于内存的四节点网络
 
