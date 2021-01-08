@@ -1,0 +1,1 @@
+<p align="center">服务邮箱：jdchain-support@jd.com &nbsp;&nbsp;&nbsp;&nbsp;网站：<a href="http://ledger.jd.com/index.html">JD Chain官网</a> <a href="https://blockchain.jd.com">京东智臻链官网</a></p>
