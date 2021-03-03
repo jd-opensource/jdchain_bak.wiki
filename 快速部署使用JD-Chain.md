@@ -1,6 +1,6 @@
 ### 官方完整步骤
 
-`JD Chain`官网提供了[安装部署](http://ledger.jd.com/setup.html)详细介绍，较为繁琐，但是其他一切便捷方法的根本。
+`JD Chain`官网提供了[安装部署](http://ledger.jd.com/setup.html)详细介绍，较为繁琐，但是其他便捷组网方法的基础。
 
 ### 管理工具
 
