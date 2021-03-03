@@ -1,6 +1,12 @@
-`JD Chain`官网提供了[安装部署](http://ledger.jd.com/setup.html)详细介绍，较为繁琐。
+### 官方完整步骤
 
-为方便开发者快速上手体验`JD Chain`，这里介绍两种快速部署使用的方案：
+`JD Chain`官网提供了[安装部署](http://ledger.jd.com/setup.html)详细介绍，较为繁琐，但是其他一切便捷方法的根本。
+
+### 管理工具
+
+`JD Chain`提供了基于界面操作的网络初始化启动工具，相关脚本为`manager-startup.sh`和`manager-shutdown.sh`。
+
+送上操作视频：http://storage.jd.local/jd.block.chain/init-jdchain-by-manager-tool.mp4
 
 ### 基于内存的四节点网络
 
