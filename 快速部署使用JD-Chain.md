@@ -31,13 +31,14 @@ build/build.sh --update --skipTests
 
 2. 脚本初始化
 
-复制[testnet.sh]()脚本，保存到本地
+复制[testnet.sh](https://github.com/blockchain-jd-com/jdchain/wiki/testnet.sh)脚本，保存到本地，设置可运行权限
 
-将`jdchain-peer-*.RELEASE.zip`，`jdchain-gateway-*.RELEASE.zip`压缩包以及下面的脚本放置同一目录下。
 > 脚本仅在特定的`linux`环境下测试通过，不同系统环境可能存在`shell`语句或者依赖差异，请酌情修改
 
 > 此脚本可一键生成多节点，多账本，目前还相当粗糙，仅当抛砖引玉～
 
-保存上诉脚本，设置可运行权限，直接运行便可自动初始化默认四节点+单网关的环境，同时生成一键启动（`start.sh`）和关闭（`shutdown.sh`）的脚本。
+将`jdchain-peer-*.RELEASE.zip`，`jdchain-gateway-*.RELEASE.zip`压缩包以及下面的脚本放置同一目录下。
+
+直接运行`testnet.sh`便可自动初始化默认四节点+单网关的环境，同时生成一键启动（`start.sh`）和关闭（`shutdown.sh`）的脚本。
 
 运行`start.sh`便可启动测试网络，参照[JD Chain Samples](https://github.com/blockchain-jd-com/jdchain/tree/develop/samples)介绍，配置好网络环境参数，即可快速上手`JD Chain SDK`使用。
