@@ -8,7 +8,7 @@
 
 ### 参与方
 
-参与方（共识节点）身份也是用户的一种，具有所有权限，参照[参与方](#https://github.com/blockchain-jd-com/jdchain/wiki/participant)了解更多。
+参与方（共识节点）身份也是用户的一种，具有所有权限，参照[参与方](https://github.com/blockchain-jd-com/jdchain/wiki/participant)了解更多。
 
 ### 角色
 
