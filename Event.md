@@ -8,7 +8,7 @@
 
 `JD Chain SDK` 针对事件数据集开发了[事件发布](#事件发布)，[事件监听](#事件监听)实现。
 
-### 系统事件
+### 1. 系统事件
 
 系统运行期间产生的事件，目前仅定义了`新区块产生`这一个：
 
@@ -22,7 +22,7 @@ public enum SystemEvent {
 }
 ```
 
-### 用户事件
+### 2. 用户事件
 
 用户自定义事件类型，需要创建`事件账户`，用户自定义事件名
 
@@ -30,7 +30,7 @@ public enum SystemEvent {
 
 同一个`事件账户`的同一个`Topic`所指向的`Content`（事件内容）有`Sequence`（事件序号）的概念，以`Topic`作为唯一标识，同一个`Topic`的更新发布需要提供当前该`Topic`的最高序号，`Topic`不存在时为`-1`。
 
-### 事件结构
+### 3. 事件结构
 
 ```java
 /**
@@ -97,13 +97,13 @@ public interface Event {
 }
 ```
 
-### SDK
+### 4. SDK
 
 `JD Chain`事件监听是`SDK`端以`拉`的方式实现，消息可重复消费，需要使用者自行保存消费位置。
 
 以下只描述主要步骤，完整示例代码可参照[JD Chain Samples](https://github.com/blockchain-jd-com/jdchain/wiki/Samples)事件相关部分。
 
-#### 生成事件账户
+#### 4.1 生成事件账户
 
 > 用户事件才有事件账户
 
@@ -117,7 +117,7 @@ System.out.println("事件账户地址：" + eventAccount.getAddress());
 txTemp.eventAccounts().register(eventAccount.getIdentity());
 ```
 
-#### 事件发布
+#### 4.2 事件发布
 
 > 系统事件由系统运行期间自动产生，用户事件可通过SDK发布
 
@@ -148,7 +148,7 @@ txTemp.eventAccount(Bytes.fromBase58("LdeNr7H1CUbqe3kWjwPwiqHcmd86zEQz2VRye"))
 
 `publish("topic1", "content1", -1)`中第三个参数即为事件序号，需要传入`JD Chain`网络中当前`topic1`的最高序号，首次写入时传入`-1`。
 
-#### 事件监听
+#### 4.3 事件监听
 
 - 监听系统事件
 ```java
