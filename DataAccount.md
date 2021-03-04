@@ -14,7 +14,7 @@
 
 ### SDK
 
-以下只描述主要步骤，完整`SDK`参照[SDK使用](https://github.com/blockchain-jd-com/jdchain/wiki/SDK)。
+以下只描述主要步骤，完整示例代码可参照[JD Chain Samples](https://github.com/blockchain-jd-com/jdchain/wiki/Samples)数据账户部分。
 
 #### 注册数据账户
 
