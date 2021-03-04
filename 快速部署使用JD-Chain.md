@@ -45,7 +45,7 @@ build/build.sh --update --skipTests
 
 > 此脚本可一键生成多节点，多账本，目前还相当粗糙，仅当抛砖引玉～
 
-将`jdchain-peer-*.RELEASE.zip`，`jdchain-gateway-*.RELEASE.zip`压缩包以及下面的脚本放置同一目录下。
+将`jdchain-peer-*.RELEASE.zip`，`jdchain-gateway-*.RELEASE.zip`压缩包以及`testnet.sh`脚本放置同一目录下。
 
 直接运行`testnet.sh`便可自动初始化默认四节点+单网关的环境，同时生成一键启动（`start.sh`）和关闭（`shutdown.sh`）的脚本。
 
