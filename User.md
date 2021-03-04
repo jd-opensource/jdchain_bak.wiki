@@ -59,7 +59,7 @@ public enum RolesPolicy {
 
 ### 4. 控制逻辑
 
-`JD Chain`[交易](https://github.com/blockchain-jd-com/jdchain/wiki/Transaction)执行前会验证交易的签名信息，签名主要包含[节点签名](#4.1 节点签名)和[终端用户签名](#4.2 终端用户签名)
+`JD Chain`[交易](https://github.com/blockchain-jd-com/jdchain/wiki/Transaction)执行前会验证交易的签名信息，签名主要包含**节点签名**和**终端用户签名**。
 
 #### 4.1 节点身份验证
 
