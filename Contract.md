@@ -423,3 +423,105 @@ mvn com.jd.blockchain:contract-maven-plugin:1.2.0.RELEASE:deploy \
    </configuration>
 </plugin>
 ```
+
+### 5. 合约SDK
+
+除上述使用 maven 命令方式部署合约外，JD Chain SDK 提供了 Java 和 Go 语言的合约部署/升级，合约调用等方法。
+以下以 Java SDK 为例讲述主要步骤，完整代码参照[JD Chain Samples](https://github.com/blockchain-jd-com/jdchain/tree/master/samples)合约部分。
+
+#### 5.1 合约部署
+
+```java
+// 新建交易
+TransactionTemplate txTemp = blockchainService.newTransaction(ledger);
+// 生成合约账户
+BlockchainKeypair contractAccount = BlockchainKeyGenerator.getInstance().generate();
+System.out.println("合约地址：" + contractAccount.getAddress());
+// 部署合约
+txTemp.contracts().deploy(contractAccount.getIdentity(), FileUtils.readBytes("src/main/resources/contract-samples-1.4.2.RELEASE.car"));
+```
+
+#### 5.2 合约升级
+
+```java
+// 新建交易
+TransactionTemplate txTemp = blockchainService.newTransaction(ledger);
+// 解析合约身份信息
+BlockchainIdentity contractIdentity = new BlockchainIdentityData(KeyGenUtils.decodePubKey("7VeRCfSaoBW3uRuvTqVb26PYTNwvQ1iZ5HBY92YKpEVN7Qht"));
+System.out.println("合约地址：" + contractIdentity.getAddress());
+// 指定合约地址，升级合约，如合约地址不存在会创建该合约账户
+txTemp.contracts().deploy(contractIdentity, FileUtils.readBytes("src/main/resources/contract-samples-1.4.2.RELEASE.car"));
+```
+
+#### 5.3 合约调用
+
+5.3.1 动态代理方式
+
+基于动态代理方式合约调用，需要依赖合约接口
+
+```java
+// 新建交易
+TransactionTemplate txTemp = blockchainService.newTransaction(ledger);
+
+// 一次交易中可调用多个（多次调用）合约方法
+// 调用合约的 registerUser 方法
+SampleContract sampleContract = txTemp.contract("LdeNr7H1CUbqe3kWjwPwiqHcmd86zEQz2VRye", SampleContract.class);
+GenericValueHolder<String> userAddress = ContractReturnValue.decode(sampleContract.registerUser(UUID.randomUUID().toString()));
+
+// 准备交易
+PreparedTransaction ptx = txTemp.prepare();
+// 交易签名
+ptx.sign(adminKey);
+// 提交交易
+TransactionResponse response = ptx.commit();
+Assert.assertTrue(response.isSuccess());
+
+// 获取返回值
+System.out.println(userAddress.get());
+```
+
+5.3.2 非动态代理方式
+
+不需要依赖合约接口及实现，传入参数构造合约调用操作
+
+```java
+// 新建交易
+TransactionTemplate txTemp = blockchainService.newTransaction(ledger);
+
+ContractEventSendOperationBuilder builder = txTemp.contract();
+
+// 一次交易中可调用多个（多次调用）合约方法
+// 调用合约的 registerUser 方法，传入合约地址，合约方法名，合约方法参数列表
+builder.send("LdeNr7H1CUbqe3kWjwPwiqHcmd86zEQz2VRye", "registerUser",
+        new BytesDataList(new TypedValue[]{
+                TypedValue.fromText(UUID.randomUUID().toString())
+        })
+);
+// 准备交易
+PreparedTransaction ptx = txTemp.prepare();
+// 交易签名
+ptx.sign(adminKey);
+// 提交交易
+TransactionResponse response = ptx.commit();
+Assert.assertTrue(response.isSuccess());
+
+Assert.assertEquals(1, response.getOperationResults().length);
+// 解析合约方法调用返回值
+for (int i = 0; i < response.getOperationResults().length; i++) {
+    BytesValue content = response.getOperationResults()[i].getResult();
+    switch (content.getType()) {
+        case TEXT:
+            System.out.println(content.getBytes().toUTF8String());
+            break;
+        case INT64:
+            System.out.println(BytesUtils.toLong(content.getBytes().toBytes()));
+            break;
+        case BOOLEAN:
+            System.out.println(BytesUtils.toBoolean(content.getBytes().toBytes()[0]));
+            break;
+        default: // byte[], Bytes
+            System.out.println(content.getBytes().toBase58());
+            break;
+    }
+}
+```
