@@ -2,6 +2,8 @@
 
 [示例代码](https://github.com/blockchain-jd-com/jdchain/wiki/Samples)
 
+[API](https://github.com/blockchain-jd-com/jdchain/wiki/API)
+
 [用户](https://github.com/blockchain-jd-com/jdchain/wiki/User)
 
 [数据账户](https://github.com/blockchain-jd-com/jdchain/wiki/DataAccount)
@@ -11,3 +13,5 @@
 [事件](https://github.com/blockchain-jd-com/jdchain/wiki/Event)
 
 [共识节点](https://github.com/blockchain-jd-com/jdchain/wiki/Participant)
+
+[GO SDK](https://github.com/blockchain-jd-com/jdchain/wiki/GoSDK)
