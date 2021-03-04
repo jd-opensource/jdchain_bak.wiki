@@ -30,13 +30,7 @@ public enum SystemEvent {
 
 同一个`事件账户`的同一个`Topic`所指向的`Content`（事件内容）有`Sequence`（事件序号）的概念，以`Topic`作为唯一标识，同一个`Topic`的更新发布需要提供当前该`Topic`的最高序号，`Topic`不存在时为`-1`。
 
-### SDK
-
-`JD Chain`事件监听是`SDK`端以`拉`的方式实现，消息可重复消费，需要使用者自行保存消费位置。
-
-以下只描述主要步骤，完整示例代码可参照[JD Chain Samples](https://github.com/blockchain-jd-com/jdchain/wiki/Samples)事件相关部分。
-
-#### 事件结构
+### 事件结构
 
 ```java
 /**
@@ -102,6 +96,12 @@ public interface Event {
 	Bytes getEventAccount();
 }
 ```
+
+### SDK
+
+`JD Chain`事件监听是`SDK`端以`拉`的方式实现，消息可重复消费，需要使用者自行保存消费位置。
+
+以下只描述主要步骤，完整示例代码可参照[JD Chain Samples](https://github.com/blockchain-jd-com/jdchain/wiki/Samples)事件相关部分。
 
 #### 生成事件账户
 
