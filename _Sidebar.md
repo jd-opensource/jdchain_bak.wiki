@@ -13,5 +13,3 @@
 [事件](https://github.com/blockchain-jd-com/jdchain/wiki/Event)
 
 [共识节点](https://github.com/blockchain-jd-com/jdchain/wiki/Participant)
-
-[GO SDK](https://github.com/blockchain-jd-com/jdchain/wiki/GoSDK)
