@@ -1,16 +1,16 @@
 以下四种方式均可初始化/运行`JD Chain`网络，组网过程有难易，需要开发者细心操作，操作过程中遇到问题，可随时与我们联系。
 
-### 官方完整步骤
+### 1. 官方完整步骤
 
 `JD Chain`官网提供了[安装部署](http://ledger.jd.com/setup.html)详细介绍，较为繁琐，但是其他便捷组网方法的基础。
 
-### 管理工具
+### 2. 管理工具
 
 `JD Chain`提供了基于界面操作的网络初始化启动工具，相关脚本为`manager-startup.sh`和`manager-shutdown.sh`。
 
 送上操作视频：http://storage.jd.local/jd.block.chain/init-jdchain-by-manager-tool.mp4
 
-### 基于内存的四节点网络
+### 3. 基于内存的四节点网络
 
 1. 克隆[ JD Chain主项目](https://github.com/blockchain-jd-com/jdchain)源码，并切换到对应版本分支
 
@@ -28,7 +28,7 @@ build/build.sh --update --skipTests
 
 `sdk-samples`中测试用例默认基于`TestNet`启动的网络环境配置，都可直接运行。覆盖绝大多数交易类型提交，交易查询。
 
-###  基于安装包和部署脚本
+###  4. 基于安装包和部署脚本
 
 1. 下载`JD Chain`安装包
 
