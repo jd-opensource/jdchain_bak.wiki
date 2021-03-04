@@ -65,7 +65,7 @@ public enum RolesPolicy {
 
 > 网关提交交易前，会使用网关配置文件中配置的公私钥信息所代表的节点用户，自动添加签名到节点签名列表中。
 
-执行交易前，要求节点签名用户至少有一个具有`LedgerPermission.APPROVE_TX`权限。
+`JD Chain`运行时网络执行交易前，要求节点签名用户至少有一个具有`LedgerPermission.APPROVE_TX`权限。
 
 #### 4.2 终端用户验证
 
