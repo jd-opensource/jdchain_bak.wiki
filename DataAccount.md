@@ -2,7 +2,7 @@
 
 `JD Chain`存放`KV`数据的数据结构。
 
-### 基本概念
+### 1. 基本概念
 
 可类比传统数据库的表的概念，上层应用需要保存的应用数据最终都应表现为`KV`类型数据写入到数据账户中。
 
@@ -12,11 +12,11 @@
 
 `KV`数据有`Version`（数据版本）的概念，以`KEY`作为唯一标识，同一个`KEY`的更新写入需要提供当前该`KEY`的最高版本，`KEY`不存在时为`-1`。
 
-### SDK
+### 2. SDK
 
 以下只描述主要步骤，完整示例代码可参照[JD Chain Samples](https://github.com/blockchain-jd-com/jdchain/wiki/Samples)数据账户部分。
 
-#### 注册数据账户
+#### 2.1 注册数据账户
 
 创建数据账户：
 ```java
@@ -35,7 +35,7 @@ System.out.println("数据账户地址：" + dataAccountIdentity.getAddress());
 txTemp.dataAccounts().register(dataAccountIdentity);
 ```
 
-#### 写入数据
+#### 2.2 写入数据
 
 ```java
 TransactionTemplate txTemp = blockchainService.newTransaction(ledger);
