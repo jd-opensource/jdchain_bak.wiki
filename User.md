@@ -12,6 +12,20 @@
 
 系统会预置一个默认角色`DEFAULT`，所有未指定角色的用户都以赋予该角色的权限，若初始化时未配置默认角色的权限，则为默认角色分配所有权限；
 
+#### 2.1 多角色策略
+
+表示如何处理一个对象被赋予多个角色时的综合权限，在`RolesPolicy`枚举中定义：
+```java
+public enum RolesPolicy {
+
+	// 合并权限，综合权限是所有角色权限的并集，即任何一个角色的权限都被继承
+	UNION((byte) 0),
+
+	// 交叉权限，综合权限是所有角色权限的交集，即只有全部角色共同拥有的权限才会被继承
+	INTERSECT((byte) 1);
+}
+```
+
 ### 3. 权限
 
 `JD Chain`权限设计分为两类：账本权限，交易权限。
@@ -45,15 +59,21 @@
 
 ### 4. 控制逻辑
 
-`JD Chain`交易执行前会验证交易的签名信息，签名主要包含[节点签名](#4.1 节点签名)和[终端用户签名](#4.2 终端用户签名)
+`JD Chain`[交易](https://github.com/blockchain-jd-com/jdchain/wiki/Transaction)执行前会验证交易的签名信息，签名主要包含[节点签名](#4.1 节点签名)和[终端用户签名](#4.2 终端用户签名)
 
-#### 4.1 节点签名
+#### 4.1 节点身份验证
 
-// TODO
+> 网关提交交易前，会使用网关配置文件中配置的公私钥信息所代表的节点用户，自动添加签名到节点签名列表中。
 
-#### 4.2 终端用户签名
+执行交易前，要求节点签名用户至少有一个具有`LedgerPermission.APPROVE_TX`权限。
 
-// TODO
+#### 4.2 终端用户验证
+
+提交交易前，要求添加终端用户签名信息。
+
+执行到具体操作前会校验相应账本/交易权限，策略都是至少有一个终端用户包含操作权限。
+
+例如：创建用户账户操作执行前会校验所有终端用户签名中的用户**至少有一个**包含`LedgerPermission.REGISTER_USER`权限。
 
 ### 5. SDK
 
@@ -103,7 +123,7 @@ txTemp.security().roles().configure("MANAGER")
 TransactionTemplate txTemp = blockchainService.newTransaction(ledger);
 
 // 给用户设置 MANAGER 角色权限
-txTemp.security().authorziations().forUser(Bytes.fromBase58("LdeNr7H1CUbqe3kWjwPwiqHcmd86zEQz2VRye")).authorize("MANAGER");
+txTemp.security().authorziations().forUser(Bytes.fromBase58("LdeNr7H1CUbqe3kWjwPwiqHcmd86zEQz2VRye")).authorize("MANAGER").unauthorize("DEFAULT").setPolicy(RolesPolicy.UNION);
 // 或者
-txTemp.security().authorziations().forUser(user.getIdentity()).authorize("MANAGER").unauthorize("DEFAULT");
+txTemp.security().authorziations().forUser(user.getIdentity()).authorize("MANAGER").unauthorize("DEFAULT").setPolicy(RolesPolicy.UNION);
 ```
