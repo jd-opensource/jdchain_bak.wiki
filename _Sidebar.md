@@ -6,4 +6,6 @@
 
 [智能合约](https://github.com/blockchain-jd-com/jdchain/wiki/Contract)
 
+[事件](https://github.com/blockchain-jd-com/jdchain/wiki/Contract)
+
 [共识节点](https://github.com/blockchain-jd-com/jdchain/wiki/Participant)
