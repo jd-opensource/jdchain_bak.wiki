@@ -4,7 +4,7 @@
 
 穿透式检索Argus提供JD Chain区块链基础数据索引，自定义键值索引服务
 
-源码已开源,请参照[Argus](https://github.com/blockchain-jd-com/jdchain-indexer)首页说明安装使用。
+源码已开源，请参照[Argus](https://github.com/blockchain-jd-com/jdchain-indexer)首页说明安装使用。
 
 ## JD Chain + Argus
 
