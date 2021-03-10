@@ -1,13 +1,13 @@
 # 网关API
 
-[1.账本](#2-账本)
-[2.区块](#3-区块)
-[3.交易](#4-交易)
-[4.用户](#5-用户)
-[5.角色权限](#6-角色权限)
-[6.数据账户](#7-数据账户)
-[7.合约](#8-合约)
-[8.事件](#9-用户自定义事件)
+[账本](#2-账本)
+[区块](#3-区块)
+[交易](#4-交易)
+[用户](#5-用户)
+[角色权限](#6-角色权限)
+[数据账户](#7-数据账户)
+[合约](#8-合约)
+[事件](#9-用户自定义事件)
 
 ## 1 API调用说明
 
@@ -59,7 +59,7 @@ GET /ledgers/count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/count
+http://localhost:8080/ledgers/count
 ```
 
 #### 返回实例
@@ -90,7 +90,7 @@ GET /ledgers
 
 #### 请求实例
 ```http
-http://localhost/ledgers
+http://localhost:8080/ledgers
 ```
 
 #### 返回实例
@@ -125,7 +125,7 @@ GET /ledgers/{ledger}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp
 ```
 
 #### 返回实例
@@ -148,7 +148,7 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp
 |data|账本信息|
 |hash|账本哈希|
 |latestBlockHash | 最新区块哈希 |
-|latestBlockHeight| 账本高度 |
+|latestBlockHeight| 最新账本高度 |
 
 
 ### 2.4 获取账本参与方总数
@@ -166,7 +166,7 @@ GET /ledgers/{ledger}/participants/count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/participants/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/participants/count
 ```
 
 #### 返回实例
@@ -182,7 +182,7 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/particip
 
 |名称|说明|
 |---|---|
-|data|账本成员总数|
+|data|账本参与方总数|
 
 
 ### 2.5 获取账本参与方列表
@@ -200,7 +200,7 @@ GET /ledgers/{ledger}/participants
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/participants
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/participants
 ```
 
 #### 返回实例
@@ -253,13 +253,17 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/particip
 
 |名称|说明|
 |---|---|
-|id|成员唯一标识|
-|name|成员名称|
-|address.value|成员地址|
-|pubKey|成员公钥|
-|participantNodeState|节点状态，TODO|
+|id|参与方唯一标识|
+|name|参与方名称|
+|address.value|参与方地址|
+|pubKey|参与方公钥|
+|participantNodeState|参与方状态|
 
+`ParticipantNodeState` 参与方状态：
 
+- `READY` 就绪，在此状态下，参与方的账户可以作为网关节点接入终端的交易请求
+- `CONSENSUS` 共识，在此状态下，参与方的账户可以作为共识节点参与共识，也可以作为网关节点接入终端的交易请求
+- `DEACTIVATED` 停用，在此状态下，参与方的账户既不能作为共识节点参与共识，也不能作为网关节点接入终端的交易请求
 
 ### 2.6 获取账本元数据信息
 
@@ -276,7 +280,7 @@ GET /ledgers/{ledger}/metadata
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/metadata
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/metadata
 ```
 
 #### 返回实例
@@ -307,7 +311,7 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/metadata
 |ledgerStructureVersion|账本结构版本|
 
 
-### 2.7 获取账本配置信息
+### 2.7 获取账本初始化配置信息
 
 ```http
 GET /ledgers/{ledger}/settings
@@ -315,279 +319,310 @@ GET /ledgers/{ledger}/settings
 
 #### 参数
 
-|请求类型|名称|是否必需|说明|数据类型
+|请求类型|名称|是否必需|说明|数据类型|
 |---|---|---|---|---|
-|path|ledger|是|账本哈希|字符串
+|path|ledger|是|账本哈希|字符串|
 
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/settings
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/settings
 ```
 
 #### 返回实例
 
 ```json
-
 {
-   "data" : {
-      "ledgerStructureVersion" : 0,
-      "participantsHash" : "j5qzkZgpGMczBDNKXRGJdyPTndkxPvB7Gdrfiqy6LvG7P5",
-      "seed" : "3624a98d-055844c3-0403ed5b-9f253678",
-      "consensusProtocol" : "com.jd.blockchain.consensus.bftsmart.BftsmartConsensusProvider",
-      "consensusSettings" : {
-         "systemConfigs" : [
-            {
-               "name" : "system.bft",
-               "value" : "true"
-            },
-            {
-               "value" : "true",
-               "name" : "system.communication.defaultkeys"
-            },
-            {
-               "value" : "500000",
-               "name" : "system.communication.inQueueSize"
-            },
-            {
-               "value" : "500000",
-               "name" : "system.communication.outQueueSize"
-            },
-            {
-               "name" : "system.communication.send.retryCount",
-               "value" : "100"
-            },
-            {
-               "name" : "system.communication.send.retryInterval",
-               "value" : "2000"
-            },
-            {
-               "name" : "system.communication.useMACs",
-               "value" : "1"
-            },
-            {
-               "name" : "system.communication.useSenderThread",
-               "value" : "true"
-            },
-            {
-               "value" : "0",
-               "name" : "system.communication.useSignatures"
-            },
-            {
-               "value" : "0",
-               "name" : "system.debug"
-            },
-            {
-               "value" : "0,1,2,3",
-               "name" : "system.initial.view"
-            },
-            {
-               "name" : "system.servers.f",
-               "value" : "1"
-            },
-            {
-               "value" : "4",
-               "name" : "system.servers.num"
-            },
-            {
-               "value" : "true",
-               "name" : "system.shutdownhook"
-            },
-            {
-               "name" : "system.totalordermulticast.checkpoint_period",
-               "value" : "1000"
-            },
-            {
-               "name" : "system.totalordermulticast.checkpoint_to_disk",
-               "value" : "false"
-            },
-            {
-               "value" : "120000",
-               "name" : "system.totalordermulticast.global_checkpoint_period"
-            },
-            {
-               "name" : "system.totalordermulticast.highMark",
-               "value" : "10000"
-            },
-            {
-               "name" : "system.totalordermulticast.log",
-               "value" : "true"
-            },
-            {
-               "value" : "false",
-               "name" : "system.totalordermulticast.log_parallel"
-            },
-            {
-               "name" : "system.totalordermulticast.log_to_disk",
-               "value" : "true"
-            },
-            {
-               "name" : "system.totalordermulticast.maxbatchsize",
-               "value" : "2000"
-            },
-            {
-               "value" : "10",
-               "name" : "system.totalordermulticast.nonces"
-            },
-            {
-               "value" : "10",
-               "name" : "system.totalordermulticast.revival_highMark"
-            },
-            {
-               "name" : "system.totalordermulticast.state_transfer",
-               "value" : "true"
-            },
-            {
-               "name" : "system.totalordermulticast.sync_ckp",
-               "value" : "false"
-            },
-            {
-               "value" : "false",
-               "name" : "system.totalordermulticast.sync_log"
-            },
-            {
-               "value" : "3000000",
-               "name" : "system.totalordermulticast.timeTolerance"
-            },
-            {
-               "name" : "system.totalordermulticast.timeout",
-               "value" : "60000"
-            },
-            {
-               "name" : "system.totalordermulticast.timeout_highMark",
-               "value" : "200"
-            },
-            {
-               "value" : "false",
-               "name" : "system.totalordermulticast.verifyTimestamps"
-            },
-            {
-               "name" : "system.ttp.id",
-               "value" : "2001"
-            }
-         ],
-         "viewId" : 0,
-         "nodes" : [
-            {
-               "id" : 0,
-               "networkAddress" : {
-                  "host" : "127.0.0.1",
-                  "port" : 10080,
-                  "secure" : false
-               },
-               "pubKey" : "7VeRJpb2XX8XKAaC7G5zQg9DbgKM8gmLhUBtGFmerFbhJTZn",
-               "address" : "LdeNyibeafrAQXgHjBxgQxoLbna6hL4BcXZiw"
-            },
-            {
-               "pubKey" : "7VeREmuT4fF9yRPEMbSSaNLKbLa3qoTpfGHRgwpnSWUn5tqW",
-               "address" : "LdeNiXZbsBCsTc2ZGp1PGBX81aUxPekhwEwmY",
-               "id" : 1,
-               "networkAddress" : {
-                  "host" : "127.0.0.1",
-                  "port" : 10082,
-                  "secure" : false
-               }
-            },
-            {
-               "id" : 2,
-               "networkAddress" : {
-                  "host" : "127.0.0.1",
-                  "port" : 10084,
-                  "secure" : false
-               },
-               "address" : "LdeNwsiuo7n6HULWhNKc87PBXJXAfGKFon9RE",
-               "pubKey" : "7VeRFF1ednwhrFoe5cngKwPUJ2N4iFKD9Jt53GxSCc1MmPQ6"
-            },
-            {
-               "networkAddress" : {
-                  "host" : "127.0.0.1",
-                  "port" : 10086,
-                  "secure" : false
-               },
-               "id" : 3,
-               "pubKey" : "7VeRGE4V9MR7HgAqTrkxGvJvaaKRZ3fAjHUjYzpNBGcjfAvr",
-               "address" : "LdeP2ji8PR1DPsLt5NoFeiBnhpckrLHgCJge6"
-            }
-         ]
-      },
-      "cryptoSetting" : {
-         "supportedProviders" : [
-            {
-               "algorithms" : [
-                  {
-                     "name" : "AES",
-                     "code" : -32230
-                  }
-               ],
-               "name" : "com.jd.blockchain.crypto.service.classic.ClassicCryptoService"
-            },
-            {
-               "algorithms" : [
-                  null,
-                  {
-                     "code" : 8195,
-                     "name" : "SM3"
-                  },
-                  null
-               ],
-               "name" : "com.jd.blockchain.crypto.service.sm.SMCryptoService"
-            }
-         ],
-         "autoVerifyHash" : true,
-         "hashAlgorithm" : 8216
-      },
-      "participantNodes" : [
-         {
-            "participantNodeState" : "CONSENSUS",
-            "pubKey" : "7VeRFF1ednwhrFoe5cngKwPUJ2N4iFKD9Jt53GxSCc1MmPQ6",
-            "address" : {
-               "value" : "LdeNwsiuo7n6HULWhNKc87PBXJXAfGKFon9RE"
-            },
-            "name" : "2",
-            "id" : 2
-         },
-         {
-            "id" : 1,
-            "participantNodeState" : "CONSENSUS",
-            "pubKey" : "7VeREmuT4fF9yRPEMbSSaNLKbLa3qoTpfGHRgwpnSWUn5tqW",
-            "address" : {
-               "value" : "LdeNiXZbsBCsTc2ZGp1PGBX81aUxPekhwEwmY"
-            },
-            "name" : "1"
-         },
-         {
-            "id" : 0,
-            "address" : {
-               "value" : "LdeNyibeafrAQXgHjBxgQxoLbna6hL4BcXZiw"
-            },
-            "name" : "0",
-            "participantNodeState" : "CONSENSUS",
-            "pubKey" : "7VeRJpb2XX8XKAaC7G5zQg9DbgKM8gmLhUBtGFmerFbhJTZn"
-         },
-         {
-            "id" : 3,
-            "participantNodeState" : "CONSENSUS",
-            "pubKey" : "7VeRGE4V9MR7HgAqTrkxGvJvaaKRZ3fAjHUjYzpNBGcjfAvr",
-            "address" : {
-               "value" : "LdeP2ji8PR1DPsLt5NoFeiBnhpckrLHgCJge6"
-            },
-            "name" : "3"
-         }
+  "data": {
+    "ledgerStructureVersion": 0,
+    "participantsHash": "j5qzkZgpGMczBDNKXRGJdyPTndkxPvB7Gdrfiqy6LvG7P5",
+    "seed": "3624a98d-055844c3-0403ed5b-9f253678",
+    "consensusProtocol": "com.jd.blockchain.consensus.bftsmart.BftsmartConsensusProvider",
+    "consensusSettings": {
+      "systemConfigs": [
+        {
+          "name": "system.bft",
+          "value": "true"
+        },
+        {
+          "value": "true",
+          "name": "system.communication.defaultkeys"
+        },
+        {
+          "value": "500000",
+          "name": "system.communication.inQueueSize"
+        },
+        {
+          "value": "500000",
+          "name": "system.communication.outQueueSize"
+        },
+        {
+          "name": "system.communication.send.retryCount",
+          "value": "100"
+        },
+        {
+          "name": "system.communication.send.retryInterval",
+          "value": "2000"
+        },
+        {
+          "name": "system.communication.useMACs",
+          "value": "1"
+        },
+        {
+          "name": "system.communication.useSenderThread",
+          "value": "true"
+        },
+        {
+          "value": "0",
+          "name": "system.communication.useSignatures"
+        },
+        {
+          "value": "0",
+          "name": "system.debug"
+        },
+        {
+          "value": "0,1,2,3",
+          "name": "system.initial.view"
+        },
+        {
+          "name": "system.servers.f",
+          "value": "1"
+        },
+        {
+          "value": "4",
+          "name": "system.servers.num"
+        },
+        {
+          "value": "true",
+          "name": "system.shutdownhook"
+        },
+        {
+          "name": "system.totalordermulticast.checkpoint_period",
+          "value": "1000"
+        },
+        {
+          "name": "system.totalordermulticast.checkpoint_to_disk",
+          "value": "false"
+        },
+        {
+          "value": "120000",
+          "name": "system.totalordermulticast.global_checkpoint_period"
+        },
+        {
+          "name": "system.totalordermulticast.highMark",
+          "value": "10000"
+        },
+        {
+          "name": "system.totalordermulticast.log",
+          "value": "true"
+        },
+        {
+          "value": "false",
+          "name": "system.totalordermulticast.log_parallel"
+        },
+        {
+          "name": "system.totalordermulticast.log_to_disk",
+          "value": "true"
+        },
+        {
+          "name": "system.totalordermulticast.maxbatchsize",
+          "value": "2000"
+        },
+        {
+          "value": "10",
+          "name": "system.totalordermulticast.nonces"
+        },
+        {
+          "value": "10",
+          "name": "system.totalordermulticast.revival_highMark"
+        },
+        {
+          "name": "system.totalordermulticast.state_transfer",
+          "value": "true"
+        },
+        {
+          "name": "system.totalordermulticast.sync_ckp",
+          "value": "false"
+        },
+        {
+          "value": "false",
+          "name": "system.totalordermulticast.sync_log"
+        },
+        {
+          "value": "3000000",
+          "name": "system.totalordermulticast.timeTolerance"
+        },
+        {
+          "name": "system.totalordermulticast.timeout",
+          "value": "60000"
+        },
+        {
+          "name": "system.totalordermulticast.timeout_highMark",
+          "value": "200"
+        },
+        {
+          "value": "false",
+          "name": "system.totalordermulticast.verifyTimestamps"
+        },
+        {
+          "name": "system.ttp.id",
+          "value": "2001"
+        }
+      ],
+      "viewId": 0,
+      "nodes": [
+        {
+          "id": 0,
+          "networkAddress": {
+            "host": "127.0.0.1",
+            "port": 10080,
+            "secure": false
+          },
+          "pubKey": "7VeRJpb2XX8XKAaC7G5zQg9DbgKM8gmLhUBtGFmerFbhJTZn",
+          "address": "LdeNyibeafrAQXgHjBxgQxoLbna6hL4BcXZiw"
+        },
+        {
+          "pubKey": "7VeREmuT4fF9yRPEMbSSaNLKbLa3qoTpfGHRgwpnSWUn5tqW",
+          "address": "LdeNiXZbsBCsTc2ZGp1PGBX81aUxPekhwEwmY",
+          "id": 1,
+          "networkAddress": {
+            "host": "127.0.0.1",
+            "port": 10082,
+            "secure": false
+          }
+        },
+        {
+          "id": 2,
+          "networkAddress": {
+            "host": "127.0.0.1",
+            "port": 10084,
+            "secure": false
+          },
+          "address": "LdeNwsiuo7n6HULWhNKc87PBXJXAfGKFon9RE",
+          "pubKey": "7VeRFF1ednwhrFoe5cngKwPUJ2N4iFKD9Jt53GxSCc1MmPQ6"
+        },
+        {
+          "networkAddress": {
+            "host": "127.0.0.1",
+            "port": 10086,
+            "secure": false
+          },
+          "id": 3,
+          "pubKey": "7VeRGE4V9MR7HgAqTrkxGvJvaaKRZ3fAjHUjYzpNBGcjfAvr",
+          "address": "LdeP2ji8PR1DPsLt5NoFeiBnhpckrLHgCJge6"
+        }
       ]
-   },
-   "success" : true
+    },
+    "cryptoSetting": {
+      "supportedProviders": [
+        {
+          "algorithms": [
+            {
+              "name": "AES",
+              "code": -32230
+            },
+            {
+              "name": "ED25519",
+              "code": 16661
+            },
+            {
+              "code": 16662,
+              "name": "ECDSA"
+            },
+            {
+              "name": "RSA",
+              "code": -16105
+            },
+            {
+              "name": "RIPEMD160",
+              "code": 8217
+            },
+            {
+              "name": "SHA256",
+              "code": 8216
+            },
+            {
+              "name": "JVM-SECURE-RANDOM",
+              "code": 4123
+            }
+          ],
+          "name": "com.jd.blockchain.crypto.service.classic.ClassicCryptoService"
+        },
+        {
+          "name": "com.jd.blockchain.crypto.service.sm.SMCryptoService",
+          "algorithms": [
+            {
+              "code": -16126,
+              "name": "SM2"
+            },
+            {
+              "name": "SM3",
+              "code": 8195
+            },
+            {
+              "name": "SM4",
+              "code": -32252
+            }
+          ]
+        }
+      ],
+      "hashAlgorithm": 8216,
+      "autoVerifyHash": false
+    },
+    "participantNodes": [
+      {
+        "participantNodeState": "CONSENSUS",
+        "pubKey": "7VeRFF1ednwhrFoe5cngKwPUJ2N4iFKD9Jt53GxSCc1MmPQ6",
+        "address": {
+          "value": "LdeNwsiuo7n6HULWhNKc87PBXJXAfGKFon9RE"
+        },
+        "name": "2",
+        "id": 2
+      },
+      {
+        "id": 1,
+        "participantNodeState": "CONSENSUS",
+        "pubKey": "7VeREmuT4fF9yRPEMbSSaNLKbLa3qoTpfGHRgwpnSWUn5tqW",
+        "address": {
+          "value": "LdeNiXZbsBCsTc2ZGp1PGBX81aUxPekhwEwmY"
+        },
+        "name": "1"
+      },
+      {
+        "id": 0,
+        "address": {
+          "value": "LdeNyibeafrAQXgHjBxgQxoLbna6hL4BcXZiw"
+        },
+        "name": "0",
+        "participantNodeState": "CONSENSUS",
+        "pubKey": "7VeRJpb2XX8XKAaC7G5zQg9DbgKM8gmLhUBtGFmerFbhJTZn"
+      },
+      {
+        "id": 3,
+        "participantNodeState": "CONSENSUS",
+        "pubKey": "7VeRGE4V9MR7HgAqTrkxGvJvaaKRZ3fAjHUjYzpNBGcjfAvr",
+        "address": {
+          "value": "LdeP2ji8PR1DPsLt5NoFeiBnhpckrLHgCJge6"
+        },
+        "name": "3"
+      }
+    ]
+  },
+  "success": true
 }
-
-
 ```
 
 说明
 
 |名称|说明|
 |---|---|
+|ledgerStructureVersion|账本种子信息|
+|participantsHash|参与方数据集哈希|
 |seed|账本种子信息|
 |consensusProtocol|共识协议，以字符串方式显示|
-// TODO 
+|consensusSettings|共识配置|
+|cryptoSetting|加密算法配置|
+|participantNodes|参与方节点信息|
 
 ### 2.8 获取账本管理数据信息
 
@@ -604,7 +639,7 @@ GET /ledgers/{ledger}/admininfo
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/admininfo
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/admininfo
 ```
 
 #### 返回实例
@@ -661,13 +696,36 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/admininf
       },
       "settings" : {
          "cryptoSetting" : {
-            "autoVerifyHash" : true,
             "supportedProviders" : [
                {
                   "algorithms" : [
                      {
-                        "code" : -32230,
-                        "name" : "AES"
+                        "name" : "AES",
+                        "code" : -32230
+                     },
+                     {
+                        "name" : "ED25519",
+                        "code" : 16661
+                     },
+                     {
+                        "code" : 16662,
+                        "name" : "ECDSA"
+                     },
+                     {
+                        "name" : "RSA",
+                        "code" : -16105
+                     },
+                     {
+                        "name" : "RIPEMD160",
+                        "code" : 8217
+                     },
+                     {
+                        "name" : "SHA256",
+                        "code" : 8216
+                     },
+                     {
+                        "name" : "JVM-SECURE-RANDOM",
+                        "code" : 4123
                      }
                   ],
                   "name" : "com.jd.blockchain.crypto.service.classic.ClassicCryptoService"
@@ -675,16 +733,23 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/admininf
                {
                   "name" : "com.jd.blockchain.crypto.service.sm.SMCryptoService",
                   "algorithms" : [
-                     null,
                      {
-                        "code" : 8195,
-                        "name" : "SM3"
+                        "code" : -16126,
+                        "name" : "SM2"
                      },
-                     null
+                     {
+                        "name" : "SM3",
+                        "code" : 8195
+                     },
+                     {
+                        "name" : "SM4",
+                        "code" : -32252
+                     }
                   ]
                }
             ],
-            "hashAlgorithm" : 8216
+            "hashAlgorithm" : 8216,
+            "autoVerifyHash" : false
          },
          "consensusProvider" : "com.jd.blockchain.consensus.bftsmart.BftsmartConsensusProvider",
          "consensusSetting" : {
@@ -700,7 +765,12 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/admininf
 
 |名称|说明|
 |---|---|
-|seed|账本生成种子|
+|participants|参与方列表|
+|participantCount|参与方数量|
+|metadata|元数据|
+|settings|配置信息|
+|consensusProvider|共识协议|
+|consensusSetting|共识配置|
 
 
 ## 3 区块
@@ -719,7 +789,7 @@ GET /ledgers/{ledger}/blocks/latest
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/latest
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/latest
 ```
 
 #### 返回实例
@@ -772,12 +842,12 @@ GET /ledgers/{ledger}/blocks/hash/{block_hash}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23
 ```
 
 #### 返回实例
 
-同 3.2
+同 [3.1](3.1-获取最新区块)
 
 
 ### 3.3 根据区块高度获取区块详细信息
@@ -788,101 +858,19 @@ GET /ledgers/{ledger}/blocks/height/{block_height}
 
 #### 参数
 
-|请求类型|名称|是否必需|说明|数据类型
+|请求类型|名称|是否必需|说明|数据类型|
 |---|---|---|---|---|
 |path|ledger|是|账本哈希|字符串|
 |path|block_height|是|区块高度|数字|
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/1
 ```
 
 #### 返回实例
 
-同 3.2
-
-
-### 3.4 根据哈希查询区块总数 TODO
-
-```http
-  GET /ledgers/{ledger}/blocks/count/search?keyword={keyword}
-```
-
-#### 参数
-
-|请求类型|名称|是否必需|说明|数据类型|
-|---|---|---|---|---|
-|**path**|**ledger**|是|所要搜索的账本，需要完整的账本哈希|string|
-|**query**|**keyword**|是| 区块哈希的全部或者一部分|string|
-
-
-#### 请求实例
-```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/count/search?keyword=6D5M
-```
-
-#### 返回实例
-
-```json
-{
-  "data": 26,
-  "success": true
-}
-```
-
-说明
-
-|名称|说明|
-|---|---|
-|data|查询到的区块总数|
-
-### 3.5 根据哈希查询区块 TODO
-
-```http
-  GET /ledgers/{ledger}/blocks/search?keyword={keyword}&fromIndex={start_index}&count={count}
-```
-
-#### 参数
-
-|请求类型|名称|是否必需|说明|数据类型|
-|---|---|---|---|---|
-|**path**|**ledger**|是|所要搜索的账本，需要完整的账本哈希|string|
-|**query**|**keyword**|是| 区块哈希的全部或者一部分|string|
-|**query**|**start_index**|否| 查询区块结果起始序号，默认为0|string|
-|**query**|**count**|否| 查询区块结果返回数量，默认最大值为100，小于0或大于100均返回最大可返回结果集|string|
-
-
-#### 请求实例
-```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/search?keyword=6D5M&fromIndex=0&count=-1
-```
-
-<a name="query-blocks-result" id="query-blocks-result"></a>
-
-#### 返回实例
-
-```json
-{
-  "data": {
-    "blocks": [
-      {
-        "hash": "6D5MJZnybT69bXET5QdCZdLGT16rZBJEjxLkANmDuykcb"
-      }
-    ]
-  },
-  "success": true
-}
-```
-
-说明
-
-|名称|说明|
-|---|---|
-|blocks|查询到的区块列表|
-|hash|区块哈希值|
-|height|区块高度|
-|txCount|区块内交易数量|
+同 [3.1](3.1-获取最新区块)
 
 ## 4 交易
 
@@ -900,7 +888,7 @@ GET /ledgers/{ledger}/txs/count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/txs/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/txs/count
 ```
 
 ##### 返回实例
@@ -920,6 +908,8 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/txs/coun
 
 ### 4.2 根据区块高度查询区块内的交易数量
 
+**仅包含当前区块数据**
+
 ```http
 GET /ledgers/{ledger}/blocks/height/{block_height}/txs/additional-count
 ```
@@ -933,7 +923,7 @@ GET /ledgers/{ledger}/blocks/height/{block_height}/txs/additional-count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/66/txs/additional-count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/66/txs/additional-count
 ```
 
 #### 返回实例
@@ -951,8 +941,9 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 |---|---|
 |data|交易数量|
 
-
 ### 4.3 根据区块哈希查询区块内的交易数量
+
+**仅包含当前区块数据**
 
 ```http
 GET /ledgers/{ledger}/blocks/hash/{block_hash}/txs/additional-count
@@ -967,7 +958,7 @@ GET /ledgers/{ledger}/blocks/hash/{block_hash}/txs/additional-count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23/txs/additional-count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23/txs/additional-count
 ```
 
 #### 返回实例
@@ -985,11 +976,12 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 |---|---|
 |data|交易数量|
 
+### 4.4 获取指定区块高度的交易列表
 
-### 4.4 获取指定高度的区块交易列表 TODO
+**包含当前区块以及之前区块数据**
 
 ```http
-GET /ledgers/{ledger}/blocks/height/{height}/txs?fromIndex={start_index}&count={count}
+GET /ledgers/{ledger}/blocks/height/{height}/txs?fromIndex={fromIndex}&count={count}
 ```
 
 #### 参数
@@ -998,13 +990,13 @@ GET /ledgers/{ledger}/blocks/height/{height}/txs?fromIndex={start_index}&count={
 |---|---|---|---|---|
 |path|ledger|是|账本哈希|字符串|
 |path|height|是|区块高度|数字|
-|query|start_index|否|查询交易的起始序号，默认为0|数字|
+|query|fromIndex|否|查询交易的起始序号，默认为0|数字|
 |query|count|否|查询返回交易的数量，默认最大返回值为100，小于0或大于100均返回最大可返回结果集|数字|
 
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/66/txs?fromIndex=1&count=1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/66/txs?fromIndex=1&count=1
 ```
 
 #### 返回实例
@@ -1082,16 +1074,24 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 
 |名称|说明|
 |---|---|
-|executionState|交易执行结果|
-|transactionContent.hash|交易的哈希|
-|transactionContent.operations|交易的操作列表|
-|endpointSignatures|终端签名列表|
-|nodeSignatures|节点的签名列表|
+|request|请求数据|
+|request.transactionContent|交易内容|
+|request.transactionContent.timestamp|交易时间戳，毫秒|
+|request.transactionContent.ledgerHash|账本哈希|
+|request.transactionContent.operations|操作列表|
+|request.nodeSignatures|参与方签名列表|
+|request.endpointSignatures|终端用户签名列表|
+|request.transactionHash|交易哈希|
+|result|交易结果|
+|result.executionState|交易执行状态，SUCCESS（成功）|
+|result.dataSnapshot|交易执行后数据快照|
+|result.blockHeight|最新区块高度|
+|result.transactionHash|交易哈希|
 
 ### 4.5 获取指定哈希的区块的交易列表
 
 ```http
-GET /ledgers/{ledger}/blocks/hash/{block_hash}/txs?fromIndex={start_index}&count={count}
+GET /ledgers/{ledger}/blocks/hash/{block_hash}/txs?fromIndex={fromIndex}&count={count}
 ```
 
 #### 参数
@@ -1100,17 +1100,17 @@ GET /ledgers/{ledger}/blocks/hash/{block_hash}/txs?fromIndex={start_index}&count
 |---|---|---|---|---|
 |path|ledger|是|账本哈希|字符串|
 |path|block_hash|是|区块哈希|字符串|
-|query|start_index|否|查询交易的起始序号，默认为0|数字|
+|query|fromIndex|否|查询交易的起始序号，默认为0|数字|
 |query|count|否|查询返回交易的数量，默认最大返回值为100，小于0或大于100均返回最大可返回结果集|数字|
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23/txs?fromIndex=1&count=1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23/txs?fromIndex=1&count=1
 ```
 
 #### 返回实例
 
-同 4.4
+[同 4.4](#4.4-获取指定区块高度的交易列表)
 
 
 ### 4.6 获取交易详细信息
@@ -1129,7 +1129,7 @@ GET /ledgers/{ledger}/txs/hash/{tx_hash}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/txs/hash/j5siSjjv7H6s61zsMajkGfyhASFnKpthveNDptCrM2gmui
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/txs/hash/j5siSjjv7H6s61zsMajkGfyhASFnKpthveNDptCrM2gmui
 ```
 
 #### 返回实例
@@ -1202,80 +1202,7 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/txs/hash
 
 说明
 
-同 4.4
-
-
-### 4.7 根据哈希查询交易总数 TODO
-
-```http
-  GET /ledgers/{ledgers}/txs/count/search?keyword={keyword}
-```
-
-#### 参数
-
-|请求类型|名称|是否必需|说明|数据类型|
-|---|---|---|---|---|
-|**path**|**ledgers**|是|所要搜索的账本范围，需要完整的账本哈希|string|
-|**query**|**keyword**|是|交易哈希，签名者公钥，或者节点公钥的全部或者部分的|string|
-
-
-#### 请求实例
-```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/txs/search?keyword=6BLt
-```
-
-#### 返回实例
-
-```json
-{
-  "data": 36,
-  "success": true
-}
-```
-
-
-说明
-
-|名称|说明|
-|---|---|
-|data|指定交易数量|
-
-
-### 4.8 根据哈希查询交易 TODO
-
-```http
-  GET /ledgers/{ledgers}/txs/search?keyword={keyword}&fromIndex={start_index}&count={count}
-```
-
-#### 参数
-
-|请求类型|名称|是否必需|说明|数据类型|
-|---|---|---|---|---|
-|**path**|**ledgers**|是|所要搜索的账本范围，需要完整的账本哈希|string|
-|**query**|**keyword**|是|交易哈希，签名者公钥，或者节点公钥的全部或者部分的|string|
-|**query**|**start_index**|否|查询交易的起始序号，默认为0|数字|
-|**query**|**count**|否|查询返回交易的数量，默认最大返回值为100，小于0或大于100均返回最大可返回结果集|数字|
-
-#### 请求实例
-```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/txs/search?keyword=6BLt
-```
-
-<a name="query-txs-result" id="query-txs-result"> </a>
-#### 返回
-
-```json
-{
-  "data": {
-    "txs": [
-      {
-        "hash": "6L3ehswCmC1jqBfvGJP9vaPx8qxkLsieu2aRgYepmkiw3"
-      }
-    ]
-  },
-  "success": true
-}
-```
+[同 4.4](#4.4-获取指定区块高度的交易列表)
 
 ## 5 用户
 
@@ -1294,7 +1221,7 @@ GET /ledgers/{ledger}/users/count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/users/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/users/count
 ```
 
 #### 返回实例
@@ -1316,7 +1243,7 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/users/co
 ### 5.2 获取用户列表
 
 ```http
-GET /ledgers/{ledger}/users?fromIndex={start_index}&count={count}
+GET /ledgers/{ledger}/users?fromIndex={fromIndex}&count={count}
 ```
 
 #### 参数
@@ -1324,13 +1251,13 @@ GET /ledgers/{ledger}/users?fromIndex={start_index}&count={count}
 |请求类型|名称|是否必需|说明|数据类型|
 |---|---|---|---|---|
 |path|ledger|是|账本哈希|字符串|
-|query|start_index|否|查询用户的起始序号，默认为0|数字|
+|query|fromIndex|否|查询用户的起始序号，默认为0|数字|
 |query|count|否|查询返回用户的数量，默认最大返回值为100，小于0或大于100均返回最大可返回结果集|数字|
 
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/users?fromIndex=1&count=2
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/users?fromIndex=0&count=2
 ```
 
 #### 返回实例
@@ -1378,7 +1305,7 @@ GET /ledgers/{ledger}/users/address/{address}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/users/address/LdeNiXZbsBCsTc2ZGp1PGBX81aUxPekhwEwmY
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/users/address/LdeNiXZbsBCsTc2ZGp1PGBX81aUxPekhwEwmY
 ```
 
 #### 返回实例
@@ -1417,9 +1344,81 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/users/ad
 |pubKey|用户公钥|
 |dataset.rootHash|用户根Hash|
 
-### 
+### 5.4 获取指定高度的区块的用户总数
 
-### 5.4 根据区块高度查询区块内的用户数量
+**包含当前区块以及之前区块数据**
+
+```http
+GET /ledgers/{ledger}/blocks/height/{block_height}/users/count
+```
+
+#### 参数
+
+| 请求类型 | 名称         | 是否必需 | 说明     | 数据类型 |
+| -------- | ------------ | -------- | -------- | -------- |
+| path     | ledger       | 是       | 账本哈希 | 字符串   |
+| path     | block_height | 是       | 区块高度 | 数字     |
+
+#### 请求实例
+
+```http
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/users/height/1/users/count
+```
+
+#### 返回实例
+
+```json
+{
+  "data": 4,
+  "success": true
+}
+```
+
+说明
+
+| 名称 | 说明         |
+| ---- | ------------ |
+| data | 数据账户数量 |
+
+### 5.5 获取指定哈希的区块的用户总数
+
+**包含当前区块以及之前区块数据**
+
+```http
+GET /ledgers/{ledger}/blocks/hash/{block_hash}/users/count
+```
+
+#### 参数
+
+| 请求类型 | 名称       | 是否必需 | 说明     | 数据类型 |
+| -------- | ---------- | -------- | -------- | -------- |
+| path     | ledger     | 是       | 账本哈希 | 字符串   |
+| path     | block_hash | 是       | 区块哈希 | 字符串   |
+
+#### 请求实例
+
+```http
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5opzRbH2fB6YmjvEdMLQ8VHVeZoUuKyVWzExCtJF1wecw/users/count
+```
+
+#### 返回实例
+
+```json
+{
+  "data": 4,
+  "success": true
+}
+```
+
+说明
+
+| 名称 | 说明         |
+| ---- | ------------ |
+| data | 数据账户数量 |
+
+### 5.6 根据区块高度查询区块内的用户数量
+
+**仅包含当前区块数据**
 
 ```http
 GET /ledgers/{ledger}/blocks/height/{block_height}/users/additional-count
@@ -1435,14 +1434,14 @@ GET /ledgers/{ledger}/blocks/height/{block_height}/users/additional-count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/1/users/additional-count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/2/users/additional-count
 ```
 
 #### 返回实例
 
 ```json
 {
-  "data": 0,
+  "data": 1,
   "success": true
 }
 ```
@@ -1453,9 +1452,9 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 | ---- | -------- |
 | data | 用户数量 |
 
-### 
+### 5.7 根据区块哈希查询区块内的用户数量
 
-### 6.5 根据区块哈希查询区块内的数据账户数量
+**仅包含当前区块数据**
 
 ```http
 GET /ledgers/{ledger}/blocks/hash/{block_hash}/users/additional-count
@@ -1471,7 +1470,42 @@ GET /ledgers/{ledger}/blocks/hash/{block_hash}/users/additional-count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23/users/additional-count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23/users/additional-count
+```
+
+#### 返回实例
+
+```json
+{
+  "data": 1,
+  "success": true
+}
+```
+
+说明
+
+| 名称 | 说明     |
+| ---- | -------- |
+| data | 用户数量 |
+
+### 5.8 查询最新区块新增用户数量
+
+**仅包含最新区块数据**
+
+```http
+GET /ledgers/{ledger}/blocks/users/additional-count
+```
+
+#### 参数
+
+| 请求类型 | 名称   | 是否必需 | 说明     | 数据类型 |
+| -------- | ------ | -------- | -------- | -------- |
+| path     | ledger | 是       | 账本哈希 | 字符串   |
+
+#### 请求实例
+
+```http
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/users/additional-count
 ```
 
 #### 返回实例
@@ -1490,6 +1524,9 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 | data | 用户数量 |
 
 ## 6 角色权限
+
+有关用户/角色/权限说明参照[用户文档](https://github.com/blockchain-jd-com/jdchain/wiki/User)
+
 ### 6.1 根据角色获取权限信息
 ```http
 GET /ledgers/{ledger}/authorization/role/{roleName}
@@ -1505,7 +1542,7 @@ GET /ledgers/{ledger}/authorization/role/{roleName}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5pSJLyVpS8QG2wL95fiDWHHnweh2YdqNhgmnb64SBMjUh/authorization/role/DEFAULT
+http://localhost:8080/ledgers/j5pSJLyVpS8QG2wL95fiDWHHnweh2YdqNhgmnb64SBMjUh/authorization/role/DEFAULT
 ```
 
 #### 返回实例
@@ -1549,15 +1586,15 @@ http://localhost/ledgers/j5pSJLyVpS8QG2wL95fiDWHHnweh2YdqNhgmnb64SBMjUh/authoriz
 
 说明
 
-| 名称                                 | 说明               |
-| ------------------------------------ | ------------------ |
-| roleName                             | 角色名称           |
-| transactionPrivilege                 | 交易权限           |
-| transactionPrivilege.privilege       | 交易权限->权限类别 |
-| transactionPrivilege.permissionCount | 交易权限->权限总数 |
-| ledgerPrivilege                      | 账本权限           |
-| ledgerPrivilege.privilege            | 账本权限->权限类别 |
-| ledgerPrivilege.permissionCount      | 账本权限->权限总数 |
+| 名称                                 | 说明              |
+| ------------------------------------ | ----------------- |
+| roleName                             | 角色名称          |
+| transactionPrivilege                 | 交易权限          |
+| transactionPrivilege.privilege       | 交易权限.权限类别 |
+| transactionPrivilege.permissionCount | 交易权限.权限总数 |
+| ledgerPrivilege                      | 账本权限          |
+| ledgerPrivilege.privilege            | 账本权限.权限类别 |
+| ledgerPrivilege.permissionCount      | 账本权限.权限总数 |
 
 ### 6.2 根据用户获取权限信息
 
@@ -1575,7 +1612,7 @@ GET /ledgers/{ledger}/authorization/user/{userAddress}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5pSJLyVpS8QG2wL95fiDWHHnweh2YdqNhgmnb64SBMjUh/authorization/user/LdeP2ji8PR1DPsLt5NoFeiBnhpckrLHgCJge6
+http://localhost:8080/ledgers/j5pSJLyVpS8QG2wL95fiDWHHnweh2YdqNhgmnb64SBMjUh/authorization/user/LdeP2ji8PR1DPsLt5NoFeiBnhpckrLHgCJge6
 ```
 
 #### 返回实例
@@ -1636,7 +1673,7 @@ http://localhost/ledgers/j5pSJLyVpS8QG2wL95fiDWHHnweh2YdqNhgmnb64SBMjUh/authoriz
 ### 7.1 获取账户列表
 
 ```http
-GET /ledgers/{ledger}/accounts?fromIndex={start_index}&count={count}
+GET /ledgers/{ledger}/accounts?fromIndex={fromIndex}&count={count}
 ```
 
 #### 参数
@@ -1644,12 +1681,12 @@ GET /ledgers/{ledger}/accounts?fromIndex={start_index}&count={count}
 |请求类型|名称|是否必需|说明|数据类型|
 |---|---|---|---|---|
 |path|ledger|是|账本哈希|字符串|
-|query|start_index|否|查询数据账户的起始序号，默认为0|数字|
+|query|fromIndex|否|查询数据账户的起始序号，默认为0|数字|
 |query|count|否|查询返回数据账户的数量，默认最大返回值为100，小于0或大于100均返回最大可返回结果集|数字|
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts?fromIndex=0&count=-1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts?fromIndex=0&count=-1
 ```
 
 #### 返回实例
@@ -1691,7 +1728,7 @@ GET /ledgers/{ledger}/accounts/address/{address}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/address/LdeNscE3MP9a1vgyVUg9LgxQx6yzkUEUS65Rn
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/address/LdeNscE3MP9a1vgyVUg9LgxQx6yzkUEUS65Rn
 ```
 
 #### 返回实例
@@ -1745,7 +1782,7 @@ GET /ledgers/{ledger}/accounts/count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/count
 ```
 
 #### 返回实例
@@ -1763,8 +1800,9 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts
 |---|---|
 |data|账户数量|
 
-
 ### 7.4 获取指定高度的区块的数据账户总数
+
+**包含当前区块以及之前区块数据**
 
 ```http
 GET /ledgers/{ledger}/blocks/height/{block_height}/accounts/count
@@ -1780,7 +1818,7 @@ GET /ledgers/{ledger}/blocks/height/{block_height}/accounts/count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/1/accounts/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/1/accounts/count
 ```
 
 #### 返回实例
@@ -1798,9 +1836,9 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 | ---- | ------------ |
 | data | 数据账户数量 |
 
-### 
-
 ### 7.5 获取指定哈希的区块的数据账户总数
+
+**包含当前区块以及之前区块数据**
 
 ```http
 GET /ledgers/{ledger}/blocks/hash/{block_hash}/accounts/count
@@ -1816,7 +1854,7 @@ GET /ledgers/{ledger}/blocks/hash/{block_hash}/accounts/count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5opzRbH2fB6YmjvEdMLQ8VHVeZoUuKyVWzExCtJF1wecw/accounts/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5opzRbH2fB6YmjvEdMLQ8VHVeZoUuKyVWzExCtJF1wecw/accounts/count
 ```
 
 #### 返回实例
@@ -1836,6 +1874,8 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 
 ### 7.6 根据区块高度查询区块内的数据账户数量
 
+**仅包含当前区块数据**
+
 ```http
 GET /ledgers/{ledger}/blocks/height/{block_height}/accounts/additional-count
 ```
@@ -1850,7 +1890,7 @@ GET /ledgers/{ledger}/blocks/height/{block_height}/accounts/additional-count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/1/accounts/additional-count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/1/accounts/additional-count
 ```
 
 #### 返回实例
@@ -1868,9 +1908,9 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 | ---- | ------------ |
 | data | 数据账户数量 |
 
-### 
-
 ### 7.7 根据区块哈希查询区块内的数据账户数量
+
+**仅包含当前区块数据**
 
 ```http
 GET /ledgers/{ledger}/blocks/hash/{block_hash}/accounts/additional-count
@@ -1886,7 +1926,7 @@ GET /ledgers/{ledger}/blocks/hash/{block_hash}/accounts/additional-count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23/accounts/additional-count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23/accounts/additional-count
 ```
 
 #### 返回实例
@@ -1919,7 +1959,7 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/address/LdeNscE3MP9a1vgyVUg9LgxQx6yzkUEUS65Rn/entries/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/address/LdeNscE3MP9a1vgyVUg9LgxQx6yzkUEUS65Rn/entries/count
 ```
 
 #### 返回实例
@@ -1941,7 +1981,7 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts
 ### 7.9 获取某数据账户KV详情
 
 ```http
-GET/POST /ledgers/{ledger}/accounts/address/{address}/entries?fromIndex={start_index}&count={count}
+GET /ledgers/{ledger}/accounts/address/{address}/entries?fromIndex={fromIndex}&count={count}
 ```
 
 #### 参数
@@ -1954,7 +1994,7 @@ GET/POST /ledgers/{ledger}/accounts/address/{address}/entries?fromIndex={start_i
 |query|count|否|查询返回数据账户对应KV的数量，默认最大返回值为100，小于0或大于100均返回最大可返回结果集|数字|
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/address/LdeNscE3MP9a1vgyVUg9LgxQx6yzkUEUS65Rn/entries?fromIndex=0&count=1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/address/LdeNscE3MP9a1vgyVUg9LgxQx6yzkUEUS65Rn/entries?fromIndex=0&count=1
 ```
 
 #### 返回实例
@@ -1979,8 +2019,10 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts
 |---|---|
 |key|键|
 |version|版本号|
-|type|value类型 TODO|
+|type|value类型|
 |value|值|
+
+> 数据类型参照[数据账户](https://github.com/blockchain-jd-com/jdchain/wiki/DataAccount)中描述。
 
 ### 7.10 获取某数据账户KV详情
 
@@ -1996,14 +2038,10 @@ GET/POST /ledgers/{ledger}/accounts/{address}/entries?keys={keys}
 | path     | address | 是       | 账户地址        | 字符串   |
 | form     | keys    | 是       | key详细内容列表 | 字符串   |
 
-> keys说明：
-> 1）keys使用表单方式提交，且keys为需要查询Key的列表，列表中每个Key都需要为完整Key
-> 2）Key提交方式使用GET或POST均可
-
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/LdeNscE3MP9a1vgyVUg9LgxQx6yzkUEUS65Rn/entries?keys=key,key1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts/LdeNscE3MP9a1vgyVUg9LgxQx6yzkUEUS65Rn/entries?keys=key,key1
 ```
 
 
@@ -2030,12 +2068,12 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/accounts
 
 说明
 
-| 名称    | 说明           |
-| ------- | -------------- |
-| key     | 键             |
-| version | 版本号         |
-| type    | value类型 TODO |
-| value   | 值             |
+| 名称    | 说明      |
+| ------- | --------- |
+| key     | 键        |
+| version | 版本号    |
+| type    | value类型 |
+| value   | 值        |
 
 
 ### 7.11 获取某数据账户KV整个历史详情
@@ -2089,7 +2127,7 @@ curl -H 'Content-Type:application/json' --data '{"data":[{"key":"key","version":
       {
          "type" : "BYTES",
          "version" : 1,
-         "value" : "Ynl0ZXM=",// BASE64编码
+         "value" : "Ynl0ZXM=",
          "key" : "key"
       }
    ],
@@ -2104,7 +2142,7 @@ curl -H 'Content-Type:application/json' --data '{"data":[{"key":"key","version":
 |key|键|
 |version|版本号|
 |type|value类型|
-|value|值|
+|value|值，BASE64编码|
 
 ## 8 合约
 
@@ -2124,7 +2162,7 @@ GET /ledgers/{ledger}/contracts/count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/contracts/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/contracts/count
 ```
 
 #### 返回实例
@@ -2144,6 +2182,8 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/contract
 
 ### 8.2 获取指定区块高度的合约总数
 
+**包含当前区块以及之前区块数据**
+
 ```http
 GET /ledgers/{ledger}/blocks/height/{blockHeight}/contracts/count
 ```
@@ -2158,7 +2198,7 @@ GET /ledgers/{ledger}/blocks/height/{blockHeight}/contracts/count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/7/contracts/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/7/contracts/count
 ```
 
 #### 返回实例
@@ -2180,6 +2220,8 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 
 ### 8.3 获取指定区块哈希的合约总数
 
+**包含当前区块以及之前区块数据**
+
 ```http
 GET /ledgers/{ledger}/blocks/hash/{blockHash}/contracts/count
 ```
@@ -2195,7 +2237,7 @@ GET /ledgers/{ledger}/blocks/hash/{blockHash}/contracts/count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5hhTQPyZQHqkvP5UBq3sAaqxq8QUda6asJLzZ2VFUhvQ8/contracts/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5hhTQPyZQHqkvP5UBq3sAaqxq8QUda6asJLzZ2VFUhvQ8/contracts/count
 ```
 
 #### 返回实例
@@ -2215,6 +2257,8 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 
 ### 8.4 获取指定高度区块内的合约总数
 
+**仅包含当前区块数据**
+
 ```http
 GET /ledgers/{ledger}/blocks/height/{blockHeight}/contracts/additional-count
 ```
@@ -2229,7 +2273,7 @@ GET /ledgers/{ledger}/blocks/height/{blockHeight}/contracts/additional-count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/7/contracts/additional-count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/7/contracts/additional-count
 ```
 
 #### 返回实例
@@ -2251,6 +2295,8 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 
 ### 8.5 获取指定哈希区块内的合约总数
 
+**仅包含当前区块数据**
+
 ```http
 GET /ledgers/{ledger}/blocks/hash/{blockHash}/contracts/additional-count
 ```
@@ -2266,7 +2312,7 @@ GET /ledgers/{ledger}/blocks/hash/{blockHash}/contracts/additional-count
 #### 请求实例
 
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5hhTQPyZQHqkvP5UBq3sAaqxq8QUda6asJLzZ2VFUhvQ8/contracts/additional-count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5hhTQPyZQHqkvP5UBq3sAaqxq8QUda6asJLzZ2VFUhvQ8/contracts/additional-count
 ```
 
 #### 返回实例
@@ -2287,7 +2333,7 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/h
 ### 8.6 获取合约列表
 
 ```http
-GET /ledgers/{ledger}/contracts?fromIndex={start_index}&count={count}
+GET /ledgers/{ledger}/contracts?fromIndex={fromIndex}&count={count}
 ```
 
 #### 参数
@@ -2295,13 +2341,13 @@ GET /ledgers/{ledger}/contracts?fromIndex={start_index}&count={count}
 |请求类型|名称|是否必需|说明|数据类型|
 |---|---|---|---|---|
 |path|ledger|是|账本哈希|字符串|
-|query|start_index|否|查询合约的起始序号，默认为0|数字|
+|query|fromIndex|否|查询合约的起始序号，默认为0|数字|
 |query|count|否|查询返回合约的数量，默认最大返回值为100，小于0或大于100均返回最大可返回结果集|数字|
 
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/contracts?fromIndex=0&count=-1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/contracts?fromIndex=0&count=-1
 ```
 
 #### 返回实例
@@ -2350,7 +2396,7 @@ GET /ledgers/{ledger}/contracts/address/{address}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/contracts/address/LdeNr7H1CUbqe3kWjwPwiqHcmd86zEQz2VRye
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/contracts/address/LdeNr7H1CUbqe3kWjwPwiqHcmd86zEQz2VRye
 ```
 
 #### 返回实例
@@ -2400,7 +2446,7 @@ GET /ledgers/{ledger}/events/user/accounts?fromIndex={fromIndex}&count={count}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts?fromIndex=0&count=-1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts?fromIndex=0&count=-1
 ```
 
 #### 返回实例
@@ -2448,7 +2494,7 @@ GET /ledgers/{ledger}/events/user/accounts/{address}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNqYND7M82fxrej7ffRPXZwahQZEoUSoUzz
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNqYND7M82fxrej7ffRPXZwahQZEoUSoUzz
 ```
 
 #### 返回实例
@@ -2487,7 +2533,7 @@ GET /ledgers/{ledger}/events/user/accounts/count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/count
 ```
 
 #### 返回实例
@@ -2521,7 +2567,7 @@ GET /ledgers/{ledger}/events/user/accounts/{address}/names/count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNiAPuZ5tpYZVrrbELJNjqdvB51PBpNd8QA/names/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNiAPuZ5tpYZVrrbELJNjqdvB51PBpNd8QA/names/count
 ```
 
 #### 返回实例
@@ -2557,7 +2603,7 @@ GET /ledgers/{ledger}/events/user/accounts/{address}/names?fromIndex={fromIndex}
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNiAPuZ5tpYZVrrbELJNjqdvB51PBpNd8QA/names?fromIndex=0&count=-1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNiAPuZ5tpYZVrrbELJNjqdvB51PBpNd8QA/names?fromIndex=0&count=-1
 ```
 
 #### 返回实例
@@ -2598,7 +2644,7 @@ GET /ledgers/{ledger}/events/user/accounts/{address}/names/{event_name}/latest
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNiAPuZ5tpYZVrrbELJNjqdvB51PBpNd8QA/names/topic/latest
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNiAPuZ5tpYZVrrbELJNjqdvB51PBpNd8QA/names/topic/latest
 ```
 
 #### 返回实例
@@ -2659,7 +2705,7 @@ GET /ledgers/{ledger}/events/user/accounts/{address}/names/{event_name}/count
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeP1yuk8Medq3Sph5ur9y1yE6nJ71XRVPPx1/names/topic/count
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeP1yuk8Medq3Sph5ur9y1yE6nJ71XRVPPx1/names/topic/count
 ```
 
 #### 返回实例
@@ -2680,7 +2726,7 @@ http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/u
 ### 9.8 获取事件列表
 
 ```http
-GET /ledgers/{ledger}/events/user/accounts/{address}/names/{event_name}?fromSequence={from_sequence}&count={count}
+GET /ledgers/{ledger}/events/user/accounts/{address}/names/{event_name}?fromSequence={fromSequence}&count={count}
 ```
 
 #### 参数
@@ -2690,13 +2736,13 @@ GET /ledgers/{ledger}/events/user/accounts/{address}/names/{event_name}?fromSequ
 |path|ledger|是|账本哈希|字符串|
 |path|address|是|事件账户地址|字符串|
 |path|event_name|是|事件名|字符串|
-|query|from_sequence|否|查询的起始序号，默认为0|数字|
+|query|fromSequence|否|查询的起始序号，默认为0|数字|
 |query|count|否|查询返回事件的数量，默认最大返回值为100，小于0或大于100均返回最大可返回结果集|数字|
 
 
 #### 请求实例
 ```http
-http://localhost/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNiAPuZ5tpYZVrrbELJNjqdvB51PBpNd8QA/names/topic?fromSequenct=0&count=-1
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/events/user/accounts/LdeNiAPuZ5tpYZVrrbELJNjqdvB51PBpNd8QA/names/topic?fromSequenct=0&count=-1
 ```
 
 #### 返回实例
