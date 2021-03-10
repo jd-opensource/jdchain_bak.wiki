@@ -12,6 +12,8 @@
 
 [事件](https://github.com/blockchain-jd-com/jdchain/wiki/Event)
 
+[高级检索](https://github.com/blockchain-jd-com/jdchain/wiki/Indexer)
+
 [共识节点](https://github.com/blockchain-jd-com/jdchain/wiki/Participant)
 
 [账本](https://github.com/blockchain-jd-com/jdchain/wiki/Ledger)
