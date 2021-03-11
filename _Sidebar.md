@@ -20,6 +20,6 @@
 
 [KVDB](https://github.com/blockchain-jd-com/jdchain/wiki/kvdb)
 
-[共识节点](https://github.com/blockchain-jd-com/jdchain/wiki/Participant)
+[共识节点变更](https://github.com/blockchain-jd-com/jdchain/wiki/Participant)
 
 [交易](https://github.com/blockchain-jd-com/jdchain/wiki/Transaction)
