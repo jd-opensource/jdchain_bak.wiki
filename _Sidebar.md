@@ -14,6 +14,8 @@
 
 [高级检索](https://github.com/blockchain-jd-com/jdchain/wiki/Indexer)
 
+[KVDB](https://github.com/blockchain-jd-com/jdchain/wiki/kvdb)
+
 [共识节点](https://github.com/blockchain-jd-com/jdchain/wiki/Participant)
 
 [账本](https://github.com/blockchain-jd-com/jdchain/wiki/Ledger)
