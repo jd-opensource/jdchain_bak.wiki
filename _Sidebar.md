@@ -20,8 +20,4 @@
 
 [共识节点](https://github.com/blockchain-jd-com/jdchain/wiki/Participant)
 
-[账本](https://github.com/blockchain-jd-com/jdchain/wiki/Ledger)
-
 [交易](https://github.com/blockchain-jd-com/jdchain/wiki/Transaction)
-
-[区块](https://github.com/blockchain-jd-com/jdchain/wiki/Block)
