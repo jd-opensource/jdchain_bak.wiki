@@ -12,6 +12,8 @@
 
 [事件](https://github.com/blockchain-jd-com/jdchain/wiki/Event)
 
+[网关](https://github.com/blockchain-jd-com/jdchain/wiki/Gateway)
+
 [高级检索](https://github.com/blockchain-jd-com/jdchain/wiki/Indexer)
 
 [KVDB](https://github.com/blockchain-jd-com/jdchain/wiki/kvdb)
