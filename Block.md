@@ -1,5 +1,7 @@
 ## 区块
 
+采用`BFT-SMaRt`共识协议，即时出块，单个区块交易数限制默认为`2000`（`bftsmart.config`中参数`system.totalordermulticast.maxbatchsize`）
+
 ### 结构
 
 - `LedgerBlock`: 
