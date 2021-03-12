@@ -228,6 +228,7 @@ public class AssetContractImpl implements AssetContract, EventProcessingAware {
 ```
 
 **账本数据可见范围**：
+
 `ContractEventContext`中`getUncommittedLedger`方法可访问执行中的为提交区块数据，此方法的合理使用可以解决客户并发调用合约方法涉及数据版本/事件序列冲突的问题。
 ```java
 /**
