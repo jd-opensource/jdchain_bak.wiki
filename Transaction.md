@@ -388,6 +388,8 @@ public interface UserRegisterOperation extends Operation {
 
 ### 3. 结果
 
+交易执行结果数据结构如下：
+
 ```java
 @DataContract(code = DataCodes.TX_RESULT)
 public interface TransactionResult {
@@ -426,7 +428,7 @@ public interface TransactionResult {
 
 ### 4. 查询
 
-`SDK`查询交易详情数据内容及解析
+`SDK`查询交易详情数据使用`LedgerTransaction`接口实现
 
 #### 4.1 结构
 
