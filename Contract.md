@@ -1,7 +1,7 @@
 # 智能合约
 
 ### 1. 简介
-   
+
 JD Chain 智能合约系统由5个部分组成：合约代码语言、合约引擎、合约账户、合约开发框架、合约开发插件。
 
 合约代码语言是用来编写智能合约的编程语言，合约引擎是解释和执行合约代码的虚拟机。
@@ -25,6 +25,7 @@ JD Chain 以 Java 语言作为合约代码语言，合约引擎是基于 JVM 构
 >检查 JDK 版本不低于 1.8 ，Maven 版本不低于 3.0。
 
 #### 2.2. 创建合约代码工程
+
 创建一个普通的 Java Maven 工程，打开 pom.xml 把 packaging 设为 contract .
 
 ```xml
@@ -51,7 +52,7 @@ JD Chain 以 Java 语言作为合约代码语言，合约引擎是基于 JVM 构
 ```
 
 > 注：合约代码工程也是一个普通的 Java Maven 工程，因此尽管不同 IDE 创建 Maven 工程有不同的操作方式，由于对于合约开发而言并无特殊要求，故在此不做详述。
- 
+
 #### 2.3. 加入合约开发依赖
 
 在合约代码工程 pom.xml 加入对合约开发 SDK 的依赖：
@@ -67,6 +68,7 @@ JD Chain 以 Java 语言作为合约代码语言，合约引擎是基于 JVM 构
 #### 2.4. 加入合约插件
 
 在合约代码工程的 pom.xml 加入 contract-maven-plugin 插件：
+
  ```xml
 <plugin>
    <groupId>com.jd.blockchain</groupId>
@@ -139,8 +141,9 @@ JD Chain 以 Java 语言作为合约代码语言，合约引擎是基于 JVM 构
 2. 必须有且只有一个接口使用@Contract注解，且其中的event必须大于等于一个；
 3. 使用@Contract注解的接口有且只有一个实现类；
 4. 黑名单调用限制（具体黑名单可查看配置文件），需要注意的是，黑名单分析策略会递归分析类实现的接口和父类，也就是说调用一个实现了指定黑名单接口的类也是不允许的；
-   
+
 目前设置的黑名单如下：
+
 ```conf
 java.io.File
 java.io.InputStream
@@ -225,6 +228,26 @@ public class AssetContractImpl implements AssetContract, EventProcessingAware {
    }
 }
 ```
+
+**账本数据可见范围**：
+`ContractEventContext`中`getUncommittedLedger`方法可访问执行中的为提交区块数据，此方法的合理使用可以解决客户并发调用合约方法涉及数据版本/事件序列冲突的问题。
+
+```java
+/**
+ * 当前包含未提交区块数据账本操作上下文；
+ */
+LedgerQueryService getUncommittedLedger();
+```
+
+`ContractEventContext`中`getLedger`方法访问的是链上已提交的最新区块数据，不包含为提交交易，所以存在为提交交易中多个合约方法调用操作间数据不可见，导致并发时数据版本等冲突问题。
+
+```java
+/**
+ * 账本操作上下文；
+ */
+LedgerContext getLedger();
+```
+
 #### 2.6. 编译打包合约代码
 
 合约代码工程的编译打包操作与普通的 maven 工程是相同的，在工程的根目录下输入以下命令：
@@ -284,7 +307,9 @@ mvn clean package
 ```bash
 mvn clean deploy
 ```
+
 ##### 2.7.2. 发布已编译好的car
+
 如果已经通过插件的打包方式，编译打包完成一个合约文件（.car），可通过命令行的方式进行发布，命令行要求与开发环境一致的Maven环境（包括环境变量及Setting都已配置完成）。
 
 ```bash
@@ -302,18 +327,18 @@ mvn com.jd.blockchain:contract-maven-plugin:${version}:deploy
 
 各参数说明如下：
 
-|  参数名   | 含义  |是否必填|
-|  ----  | ----  |  ----  |
-| ${version}  | 合约插件的版本号 | 否，系统会自动选择发布的最新的RELEASE版本，SNAPSHOT版本必须填写 |
-| carPath  | 合约文件所在路径 | 是 |
-| ledger  | 账本Hash（Base58编码） | 否，会自动选择线上第一个账本|
-| gatewayHost  | 可访问的网关节点地址，域名或IP地址 | 是|
-| gatewayPort  | 网关节点监听端口 | 是 |
-| contractPubKey  | 合约账户的公钥（Base58编码）| 否，会自动创建 |
-| contractAddress  | 合约账户的地址（Base58编码）|否，会根据contractPubKey生成|
-| signerPubKey  | 合约签名公钥信息（Base58编码）|是|
-| signerPrivKey  | 合约签名私钥信息（Base58编码）|是|
-| signerPrivKeyPwd  | 合约签名私钥解密密钥（Base58编码）|是|
+| 参数名           | 含义                               | 是否必填                                                     |
+| ---------------- | ---------------------------------- | ------------------------------------------------------------ |
+| ${version}       | 合约插件的版本号                   | 否，系统会自动选择发布的最新的RELEASE版本，SNAPSHOT版本必须填写 |
+| carPath          | 合约文件所在路径                   | 是                                                           |
+| ledger           | 账本Hash（Base58编码）             | 否，会自动选择线上第一个账本                                 |
+| gatewayHost      | 可访问的网关节点地址，域名或IP地址 | 是                                                           |
+| gatewayPort      | 网关节点监听端口                   | 是                                                           |
+| contractPubKey   | 合约账户的公钥（Base58编码）       | 否，会自动创建                                               |
+| contractAddress  | 合约账户的地址（Base58编码）       | 否，会根据contractPubKey生成                                 |
+| signerPubKey     | 合约签名公钥信息（Base58编码）     | 是                                                           |
+| signerPrivKey    | 合约签名私钥信息（Base58编码）     | 是                                                           |
+| signerPrivKeyPwd | 合约签名私钥解密密钥（Base58编码） | 是                                                           |
 
 
 下面是一个示例，供参考：
@@ -332,10 +357,10 @@ mvn com.jd.blockchain:contract-maven-plugin:1.2.0.RELEASE:deploy \
 ```
 
 > 重点说明：
-命令行中输入参数的优先级高于配置文件，就是说通过2.7.1方式发布合约时也可以采用命令行的参数（指-D相关配置），其优先级高于配置文件。
+> 命令行中输入参数的优先级高于配置文件，就是说通过2.7.1方式发布合约时也可以采用命令行的参数（指-D相关配置），其优先级高于配置文件。
 
 ### 3. 合约插件详细配置
- 
+
 ```xml
 <plugin>
    <groupId>com.jd.blockchain</groupId>
@@ -391,7 +416,7 @@ mvn com.jd.blockchain:contract-maven-plugin:1.2.0.RELEASE:deploy \
       </deployment>
    </configuration>
 </plugin>
- ```
+```
 
 ### 4. 最简化合约插件配置示例
 
