@@ -229,7 +229,7 @@ public class AssetContractImpl implements AssetContract, EventProcessingAware {
 
 **账本数据可见范围**：
 
-`ContractEventContext`中`getUncommittedLedger`方法可访问执行中的为提交区块数据，此方法的合理使用可以解决客户并发调用合约方法涉及数据版本/事件序列冲突的问题。
+`ContractEventContext`中`getUncommittedLedger`方法可访问执行中的未提交区块数据，此方法的合理使用可以解决客户并发调用合约方法涉及数据版本/事件序列冲突的问题。
 ```java
 /**
  * 当前包含未提交区块数据账本查询上下文；
@@ -237,7 +237,7 @@ public class AssetContractImpl implements AssetContract, EventProcessingAware {
 LedgerQueryService getUncommittedLedger();
 ```
 
-`ContractEventContext`中`getLedger`方法访问的是链上已提交的最新区块数据，不包含未提交交易，所以存在为提交交易中多个合约方法调用操作间数据不可见，导致并发时数据版本等冲突问题。
+`ContractEventContext`中`getLedger`方法访问的是链上已提交的最新区块数据，不包含未提交交易，所以存在未提交交易中多个合约方法调用操作间数据不可见，导致并发时数据版本等冲突问题。
 ```java
 /**
  * 账本操作上下文；
