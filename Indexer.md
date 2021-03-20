@@ -8,7 +8,7 @@
 
 ## JD Chain + Argus
 
-启动JD Chain前，修改网关配置文件`gateway.conf`中：
+修改JD Chain网关配置文件`gateway.conf`中：
 - `data.retrieval.url` 对应`Argus`中区块链基础数据检索服务
 - `schema.retrieval.url` 对应`Argus`中`Schema`服务
 
