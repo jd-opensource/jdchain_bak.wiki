@@ -12,4 +12,4 @@
 - `data.retrieval.url` 对应`Argus`中区块链基础数据检索服务
 - `schema.retrieval.url` 对应`Argus`中`Schema`服务
 
-启动后可在区块连浏览器中使用搜索功能
+重启网关后可在区块连浏览器中使用搜索功能
