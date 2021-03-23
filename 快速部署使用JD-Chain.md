@@ -8,7 +8,7 @@
 
 `JD Chain`提供了基于界面操作的网络初始化启动工具，相关脚本为`manager-startup.sh`和`manager-shutdown.sh`。
 
-送上操作视频：http://storage.jd.local/jd.block.chain/init-jdchain-by-manager-tool.mp4
+送上操作视频：http://storage.jd.com/jd.block.chain/init-jdchain-by-manager-tool.mp4
 
 ### 3. 基于内存的四节点网络
 
