@@ -42,4 +42,4 @@ build/build.sh --update --skipTests
 </dependency>
 ```
 
-修改`resources`中关于网络的相关参数，即可直接运行所有测试用例。
+修改`resources`中关于网络的相关参数，即可运行所有测试用例。
