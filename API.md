@@ -17,11 +17,13 @@
 
 [交易](#4-交易)
 - [获取账本交易总数](#41-获取账本交易总数)
-- [根据区块高度查询区块内的交易数量](#42-根据区块高度查询区块内的交易数量)
-- [根据区块哈希查询区块内的交易数量](#43-根据区块哈希查询区块内的交易数量)
-- [获取指定区块高度的交易列表](#44-获取指定区块高度的交易列表)
-- [获取指定哈希的区块的交易列表](#45-获取指定哈希的区块的交易列表)
-- [获取交易详细信息](#46-获取交易详细信息)
+- [根据区块高度查询交易数量](#42-根据区块高度查询交易数量)
+- [根据区块哈希查询交易数量](#43-根据区块哈希查询交易数量)
+- [根据区块高度查询区块内的交易数量](#44-根据区块高度查询区块内的交易数量)
+- [根据区块哈希查询区块内的交易数量](#45-根据区块哈希查询区块内的交易数量)
+- [获取指定区块高度的交易列表](#46-获取指定区块高度的交易列表)
+- [获取指定哈希的区块的交易列表](#47-获取指定哈希的区块的交易列表)
+- [获取交易详细信息](#48-获取交易详细信息)
 
 [用户](#5-用户)
 - [获取用户总数](#51-获取用户总数)
@@ -967,7 +969,77 @@ http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/txs
 |---|---|
 |data|交易数量|
 
-### 4.2 根据区块高度查询区块内的交易数量
+### 4.2 根据区块高度查询交易数量
+
+**包含当前区块以及之前区块数据**
+
+```http
+GET /ledgers/{ledgerHash}/blocks/height/{block_height}/txs/count
+```
+
+#### 参数
+
+|请求类型|名称|是否必需|说明|数据类型|
+|---|---|---|---|---|
+|path|ledger|是|账本哈希|字符串|
+|path|block_height|是|区块高度|数字|
+
+#### 请求实例
+```http
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/height/66/txs/count
+```
+
+#### 返回实例
+
+```json
+{
+  "data": 1,
+  "success": true
+}
+```
+
+说明
+
+|名称|说明|
+|---|---|
+|data|交易数量|
+
+### 4.3 根据区块哈希查询交易数量
+
+**包含当前区块以及之前区块数据**
+
+```http
+GET /ledgers/{ledger}/blocks/hash/{block_hash}/txs/count
+```
+
+#### 参数
+
+|请求类型|名称|是否必需|说明|数据类型|
+|---|---|---|---|---|
+|path|ledger|是|账本哈希|字符串|
+|path|block_hash|是|区块哈希|字符串|
+
+#### 请求实例
+```http
+http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blocks/hash/j5irFH5SJBaCSa6R3QYhbWYMUA2Wos3gvXYUyDYAHVhG23/txs/additional-count
+```
+
+#### 返回实例
+
+```json
+{
+  "data": 1,
+  "success": true
+}
+```
+
+说明
+
+|名称|说明|
+|---|---|
+|data|交易数量|
+
+### 4.4 根据区块高度查询区块内的交易数量
 
 **仅包含当前区块数据**
 
@@ -1002,7 +1074,7 @@ http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blo
 |---|---|
 |data|交易数量|
 
-### 4.3 根据区块哈希查询区块内的交易数量
+### 4.5 根据区块哈希查询区块内的交易数量
 
 **仅包含当前区块数据**
 
@@ -1037,7 +1109,7 @@ http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blo
 |---|---|
 |data|交易数量|
 
-### 4.4 获取指定区块高度的交易列表
+### 4.6 获取指定区块高度的交易列表
 
 **包含当前区块以及之前区块数据**
 
@@ -1149,7 +1221,7 @@ http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blo
 |result.blockHeight|最新区块高度|
 |result.transactionHash|交易哈希|
 
-### 4.5 获取指定哈希的区块的交易列表
+### 4.7 获取指定哈希的区块的交易列表
 
 ```http
 GET /ledgers/{ledger}/blocks/hash/{block_hash}/txs?fromIndex={fromIndex}&count={count}
@@ -1174,7 +1246,7 @@ http://localhost:8080/ledgers/j5hQrVB8y78xXbDR9vB92WBjiJShH36G7YLdQYsxtRxkpp/blo
 [同 4.4](#4.4-获取指定区块高度的交易列表)
 
 
-### 4.6 获取交易详细信息
+### 4.8 获取交易详细信息
 
 ```http
 GET /ledgers/{ledger}/txs/hash/{tx_hash}
