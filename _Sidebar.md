@@ -18,6 +18,8 @@
 
 [网关](https://github.com/blockchain-jd-com/jdchain/wiki/Gateway)
 
+[日志](https://github.com/blockchain-jd-com/jdchain/wiki/Log)
+
 [高级检索](https://github.com/blockchain-jd-com/jdchain/wiki/Indexer)
 
 [交易](https://github.com/blockchain-jd-com/jdchain/wiki/Transaction)
