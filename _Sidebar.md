@@ -1,3 +1,5 @@
+[架构设计](https://github.com/blockchain-jd-com/jdchain/wiki/Structure)
+
 [快速部署使用](https://github.com/blockchain-jd-com/jdchain/wiki/%E5%BF%AB%E9%80%9F%E9%83%A8%E7%BD%B2%E4%BD%BF%E7%94%A8JD-Chain)
 
 [示例代码](https://github.com/blockchain-jd-com/jdchain/wiki/Samples)
