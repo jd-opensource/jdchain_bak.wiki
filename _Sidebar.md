@@ -31,3 +31,5 @@
 [共识节点变更](https://github.com/blockchain-jd-com/jdchain/wiki/Participant)
 
 [KVDB](https://github.com/blockchain-jd-com/jdchain/wiki/kvdb)
+
+[FAQ](https://github.com/blockchain-jd-com/jdchain/wiki/FAQ)
