@@ -22,6 +22,8 @@
 
 [事件](https://github.com/blockchain-jd-com/jdchain/wiki/Event)
 
+[账户数据权限](https://github.com/blockchain-jd-com/jdchain/wiki/Account-Permission)
+
 [网关](https://github.com/blockchain-jd-com/jdchain/wiki/Gateway)
 
 [日志](https://github.com/blockchain-jd-com/jdchain/wiki/Log)
