@@ -83,12 +83,12 @@ txTemp.contract("LdeNrUrMGxkG1R5mDNwrUvkFdRdD91xH1Pcvd")
 
 #### 数据账户
 
-[更新数据账户权限](cli/tx.md#修改数据账户权限)
+[更新数据账户权限](https://github.com/blockchain-jd-com/jdchain/wiki/JD-Chain-Cli#修改数据账户权限)
 
 #### 事件账户
 
-[更新数据账户权限](cli/tx.md#修改事件账户权限)
+[更新数据账户权限](https://github.com/blockchain-jd-com/jdchain/wiki/JD-Chain-Cli#修改事件账户权限)
 
 #### 合约账户
 
-[更新合约权限](cli/tx.md#修改合约权限)
+[更新合约权限](https://github.com/blockchain-jd-com/jdchain/wiki/JD-Chain-Cli#修改合约权限)
