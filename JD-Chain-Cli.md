@@ -2287,7 +2287,7 @@ Usage: jdchain-cli ca csr [-hV] [--pretty] [--home=<path>] [-n=<name>]
   -V, --version           Print version information and exit.
 ```
 
-- `name`，密钥对名称，创建公私钥请参照[keys](keys.md)文档说明
+- `name`，密钥对名称，创建公私钥请参照[keys](https://github.com/blockchain-jd-com/jdchain/wiki/JD-Chain-Cli#%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86)文档说明
 
 如使用`${home}/config/keys`下名为`ROOT`的公私钥信息创建`CSR`：
 ```bash
