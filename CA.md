@@ -145,6 +145,6 @@ txTemp.user("user address").ca(X509Utils.resolveCertificate("*.crt"));
 
 ### 证书生成
 
-使用`jdchain-cli`提供的[keys](cli/keys.md)和[ca](cli/ca.md)指令工具创建公私钥对以及签发证书。
+使用`jdchain-cli`提供的[keys](https://github.com/blockchain-jd-com/jdchain/wiki/JD-Chain-Cli#%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86)和[ca](https://github.com/blockchain-jd-com/jdchain/wiki/JD-Chain-Cli#%E8%AF%81%E4%B9%A6%E7%AE%A1%E7%90%86)指令工具创建公私钥对以及签发证书。
 
 其中[ca-test](cli/ca.md#生成测试证书)可一键生成账本初始化所需的所有证书外加可用的普通用户证书。
