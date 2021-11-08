@@ -129,7 +129,7 @@ TransactionTemplate txTemp = blockchainService.newTransaction(ledger);
 txTemp.metaInfo().ca(X509Utils.resolveCertificate("*.crt"));
 ```
 
-命令行方式：[更新账本根证书](cli/tx.md#更新账本根证书)
+命令行方式：[更新账本根证书](https://github.com/blockchain-jd-com/jdchain/wiki/JD-Chain-Cli#%E6%9B%B4%E6%96%B0%E8%B4%A6%E6%9C%AC%E6%A0%B9%E8%AF%81%E4%B9%A6)
 
 2. 节点/网关/普通用户证书
 
@@ -141,7 +141,7 @@ txTemp.metaInfo().ca(X509Utils.resolveCertificate("*.crt"));
 txTemp.user("user address").ca(X509Utils.resolveCertificate("*.crt"));
 ```
 
-命令行方式：[更新用户证书](cli/tx.md#更新用户证书)
+命令行方式：[更新用户证书](https://github.com/blockchain-jd-com/jdchain/wiki/JD-Chain-Cli#%E6%9B%B4%E6%96%B0%E7%94%A8%E6%88%B7%E8%AF%81%E4%B9%A6)
 
 ### 证书生成
 
